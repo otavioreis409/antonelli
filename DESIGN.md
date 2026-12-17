@@ -48,7 +48,7 @@ O CSS mantém aliases (`--petroleo`, `--areia`, `--terracota*`) apontando para o
 
 | Uso | Fonte | Peso | Observação |
 |-----|-------|------|------------|
-| Títulos (h1/h2/h3, botões, números) | `Montserrat` | 600/700 | sans geométrica — direção do mockup 18.2 |
+| Títulos (h1/h2/h3, botões, números) | `Montserrat` | 600/700/800 | sans geométrica — direção do mockup 18.2; 800 no display (headline, manifesto, contadores, wordmark) |
 | Corpo | `Inter` | 400/500 | leitura fluida |
 | Eyebrow | `Montserrat` | 600, .75rem, tracking .16em, maiúsculas | cor `--laranja-texto` |
 
@@ -90,10 +90,11 @@ O CSS mantém aliases (`--petroleo`, `--areia`, `--terracota*`) apontando para o
 
 | # | Seção | Fundo | Destaque |
 |---|-------|-------|----------|
-| 1 | Hero | gradiente turquesa-deep | CTA laranja |
+| 1 | Hero | gradiente turquesa-deep | CTA laranja; grão sutil e entrada em cascata |
+| 1b | Manifesto | `--turquesa-deep` | bio oficial do Instagram em display 800 |
 | 2 | Prova social | `--turquesa-fundo` | chip 5,0 + ✓ laranja |
-| 3 | Sobre | branco | fact-list com borda laranja |
-| 4 | Modalidades | `--turquesa-fundo` | cards com top border laranja, ícones turquesa |
+| 3 | Sobre | branco | fact-list com borda laranja; contadores animados |
+| 4 | Modalidades | `--turquesa-fundo` | cards com top border laranja; capítulo pinado com scroll horizontal no desktop |
 | 5 | Primeira aula | branco | steps com numeração laranja |
 | 6 | Diferenciais | `--turquesa-fundo` | check turquesa |
 | 7 | Horários | branco | chips turquesa |
@@ -106,6 +107,8 @@ O CSS mantém aliases (`--petroleo`, `--areia`, `--terracota*`) apontando para o
 ### 3.4 Direção visual detalhada
 
 - **Ritmo:** seções alternam branco / `--turquesa-fundo`, criando ondas suaves sem serrar.
+- **Capítulo editorial (17/12/2026):** inspirado no scrollytelling do site do Ousmane Dembélé (só conceitos, sem assets nem dependências). No desktop (≥900px, sem `prefers-reduced-motion`) as Modalidades fixam a seção e deslizam os 3 cards na horizontal com numeral 01–03, barra de progresso e contagem; abaixo de 900px, sem JS ou com movimento reduzido, continua o grid vertical. O pin é vanilla JS com `position: sticky` (sem Lenis/GSAP) e não sequestra o scroll.
+- **Microinterações:** grão de filme sutil (`.grain`, SVG inline) em hero/manifesto/CTA/rodapé; contadores numéricos com valor final já no HTML; revelação em cascata dos 3 passos; parallax leve (±36px) na foto de "O espaço"; wordmark "ANTONELLI" gigante em contorno no rodapé. Tudo neutralizado por `prefers-reduced-motion` e invisível sem JS.
 - **Bordas e sombras** em tons derivados do turquesa-deep (`rgba(10,85,99,...)`), nunca cinza puro.
 - **Ícones SVG inline** (sem bibliotecas), `currentColor` nos botões.
 - **Hover:** clareamento do laranja (`--laranja-hover`) — nunca escurecer (manter contraste do texto grafite).
@@ -175,6 +178,10 @@ O CSS mantém aliases (`--petroleo`, `--areia`, `--terracota*`) apontando para o
 | 04/12 | Nota visível em Depoimentos ("amostra de formatação") + legenda da ilustração do hero | Placeholders honestos até receber avaliações/fotos autorizadas |
 | 04/12 | Grid de modalidades corrigido (`.modalities-grid` também na regra `≥700px`) | Renomeação da classe tinha quebrado o layout de 3 colunas no desktop |
 | 04/12 | Verificação: auditoria `_dev/_check.js` em 360/390/430/1440 → sem falhas | Scroll horizontal zero, hierarquia de headings sem saltos, links OK, contraste AA, alvos ≥44px, SEO e JSON-LD presentes |
+| 17/12/2026 | Capítulo editorial nas Modalidades (pin + scroll horizontal no desktop) + manifesto, grão, contadores, reveals em cascata, parallax e wordmark no rodapé | Referência de scrollytelling adaptada à conversão local; zero dependências novas, só tokens atuais; fallback vertical em mobile, sem JS e com movimento reduzido |
+| 17/12/2026 | CTA, copy, links `wa.me`, JSON-LD, dados legais e fontes existentes preservados | Conversão e SEO não podem regredir; Montserrat 800 já foi incorporado ao Google Fonts |
+| 17/12/2026 | Verificação em Chromium (Playwright): 360×640, 390×844, 820×800, 1440×900 + `prefers-reduced-motion` | Zero scroll horizontal, CTA acima da dobra em 360×640 (base 513px), pin com progresso/contagem corretos, resize 1440→820 desativa pin e limpa estilos; Lighthouse 100 em acessibilidade, boas práticas e SEO, sem erros de console |
+| 17/12/2026 | Corrigida regra `@media (min-width: 700px)` do grid de modalidades para `.modalities-grid` | O seletor estava como `.modalidades-grid` e não aplicava as 3 colunas fora do pin |
 
 ---
 

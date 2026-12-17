@@ -57,7 +57,7 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 
   <!-- CSS -->
   <link rel="stylesheet" href="css/estilo.css">
@@ -116,6 +116,8 @@
         </svg>
       </div>
 
+      <span class="grain" aria-hidden="true"></span>
+
       <div class="container hero-grid">
         <div class="hero-copy">
           <p class="eyebrow eyebrow-light">Pilates & Personal · Amparo/SP</p>
@@ -159,7 +161,7 @@
           </figure>
 
           <div class="rating-badge">
-            <span class="rating-num">5,0</span>
+            <span class="rating-num" data-count="5" data-decimals="1">5,0</span>
             <span class="rating-body">
               <span class="stars" aria-hidden="true">★★★★★</span>
               <span class="rating-meta">74 avaliações no Google</span>
@@ -170,12 +172,23 @@
     </section>
 
     <!-- =========================================================
+         1b. MANIFESTO (bio oficial do Instagram)
+         ========================================================= -->
+    <section class="manifesto" aria-label="Nosso jeito">
+      <span class="grain" aria-hidden="true"></span>
+      <div class="container manifesto-inner">
+        <p class="eyebrow eyebrow-light reveal">Pilates + Personal em um só lugar</p>
+        <p class="manifesto-text reveal"><span>Seu objetivo.</span><span class="manifesto-accent">Seu ritmo.</span><span>Seu treino.</span></p>
+      </div>
+    </section>
+
+    <!-- =========================================================
          2. PROVA SOCIAL
          ========================================================= -->
     <section class="social-proof" aria-label="Prova social">
       <div class="container social-proof-inner reveal">
         <div class="rating-chip">
-          <strong>5,0</strong>
+          <strong data-count="5" data-decimals="1">5,0</strong>
           <span class="stars" aria-hidden="true">★★★★★</span>
           <span>74 avaliações no Google</span>
         </div>
@@ -207,15 +220,15 @@
 
           <ul class="fact-list reveal">
             <li>
-              <span class="fact-num">6</span>
+              <span class="fact-num" data-count="6">6</span>
               <span class="fact-label">alunos por turma, no máximo</span>
             </li>
             <li>
-              <span class="fact-num">50</span>
+              <span class="fact-num" data-count="50">50</span>
               <span class="fact-label">minutos de aula, do início ao fim</span>
             </li>
             <li>
-              <span class="fact-num">5,0</span>
+              <span class="fact-num" data-count="5" data-decimals="1">5,0</span>
               <span class="fact-label">nota média em 74 avaliações no Google</span>
             </li>
           </ul>
@@ -224,59 +237,74 @@
     </section>
 
     <!-- =========================================================
-         4. MODALIDADES
+         4. MODALIDADES (capítulo editorial — pin horizontal no desktop)
          ========================================================= -->
-    <section class="section section-alt" id="modalities">
+    <section class="section section-alt modalities" id="modalities">
       <div class="container">
         <div class="section-head reveal">
           <p class="eyebrow">Modalidades</p>
           <h2>Escolha o formato que combina com você</h2>
           <p class="lead">Aparelhos, solo ou atendimento individual. Você pode começar por qualquer um deles.</p>
         </div>
+      </div>
 
-        <div class="modalities-grid">
-          <article class="card modalidade-card reveal">
-            <span class="card-icon" aria-hidden="true">
-              <svg viewBox="0 0 32 32" focusable="false">
-                <path d="M4 22h24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-                <rect x="12" y="16" width="12" height="6" rx="3" fill="none" stroke="currentColor" stroke-width="2.2"/>
-                <path d="M8 10v10M24 10v10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-                <circle cx="10" cy="19" r="1.6" fill="currentColor"/>
-                <circle cx="13.5" cy="19" r="1.6" fill="currentColor"/>
-              </svg>
-            </span>
-            <h3>Pilates em Aparelhos</h3>
-            <p>Reformer, cadillac, cadeira e barril, com resistência controlada e acompanhamento individual. Foco na técnica e na consciência corporal.</p>
-            <span class="card-tag">Em grupo ou individual</span>
-          </article>
+      <div class="modalities-pin" data-chapters>
+        <div class="modalities-sticky">
+          <div class="modalities-viewport">
+            <div class="modalities-grid modalities-track" data-chapters-track>
+              <article class="card modalidade-card chapter">
+                <span class="chapter-index" aria-hidden="true">01</span>
+                <span class="card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 32 32" focusable="false">
+                    <path d="M4 22h24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                    <rect x="12" y="16" width="12" height="6" rx="3" fill="none" stroke="currentColor" stroke-width="2.2"/>
+                    <path d="M8 10v10M24 10v10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                    <circle cx="10" cy="19" r="1.6" fill="currentColor"/>
+                    <circle cx="13.5" cy="19" r="1.6" fill="currentColor"/>
+                  </svg>
+                </span>
+                <h3>Pilates em Aparelhos</h3>
+                <p>Reformer, cadillac, cadeira e barril, com resistência controlada e acompanhamento individual. Foco na técnica e na consciência corporal.</p>
+                <span class="card-tag">Em grupo ou individual</span>
+              </article>
 
-          <article class="card modalidade-card reveal">
-            <span class="card-icon" aria-hidden="true">
-              <svg viewBox="0 0 32 32" focusable="false">
-                <path d="M3 24c6-8 20-8 26 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-                <path d="M3 24v3M29 24v3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-                <circle cx="11" cy="10" r="3.4" fill="none" stroke="currentColor" stroke-width="2.2"/>
-                <path d="M15 13c3 1 5 3 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-              </svg>
-            </span>
-            <h3>Pilates Solo</h3>
-            <p>Exercícios no chão com o método clássico, focados na força do centro (powerhouse), estabilidade e mobilidade. Ideal para iniciantes e para quem quer autonomia no método.</p>
-            <span class="card-tag">Turmas reduzidas</span>
-          </article>
+              <article class="card modalidade-card chapter">
+                <span class="chapter-index" aria-hidden="true">02</span>
+                <span class="card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 32 32" focusable="false">
+                    <path d="M3 24c6-8 20-8 26 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                    <path d="M3 24v3M29 24v3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                    <circle cx="11" cy="10" r="3.4" fill="none" stroke="currentColor" stroke-width="2.2"/>
+                    <path d="M15 13c3 1 5 3 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                  </svg>
+                </span>
+                <h3>Pilates Solo</h3>
+                <p>Exercícios no chão com o método clássico, focados na força do centro (powerhouse), estabilidade e mobilidade. Ideal para iniciantes e para quem quer autonomia no método.</p>
+                <span class="card-tag">Turmas reduzidas</span>
+              </article>
 
-          <article class="card modalidade-card reveal">
-            <span class="card-icon" aria-hidden="true">
-              <svg viewBox="0 0 32 32" focusable="false">
-                <path d="M6 26v-8M26 26v-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-                <path d="M6 18h20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-                <rect x="11" y="6" width="4" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/>
-                <rect x="17" y="6" width="4" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/>
-              </svg>
-            </span>
-            <h3>Personal Training</h3>
-            <p>Acompanhamento exclusivo, com programa montado de acordo com os seus objetivos e a sua rotina. Para quem busca atenção individual do começo ao fim.</p>
-            <span class="card-tag">Atenção individual</span>
-          </article>
+              <article class="card modalidade-card chapter">
+                <span class="chapter-index" aria-hidden="true">03</span>
+                <span class="card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 32 32" focusable="false">
+                    <path d="M6 26v-8M26 26v-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                    <path d="M6 18h20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                    <rect x="11" y="6" width="4" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/>
+                    <rect x="17" y="6" width="4" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/>
+                  </svg>
+                </span>
+                <h3>Personal Training</h3>
+                <p>Acompanhamento exclusivo, com programa montado de acordo com os seus objetivos e a sua rotina. Para quem busca atenção individual do começo ao fim.</p>
+                <span class="card-tag">Atenção individual</span>
+              </article>
+            </div>
+          </div>
+
+          <div class="chapters-hud" aria-hidden="true">
+            <span class="chapters-hint">Role para explorar</span>
+            <span class="chapters-progress"><span data-chapters-bar></span></span>
+            <span class="chapters-count"><span data-chapters-current>01</span> / 03</span>
+          </div>
         </div>
       </div>
     </section>
@@ -516,6 +544,7 @@
          11. CTA FINAL
          ========================================================= -->
     <section class="cta-final">
+      <span class="grain" aria-hidden="true"></span>
       <div class="container cta-final-inner reveal">
         <p class="eyebrow eyebrow-light">Aula experimental</p>
         <h2>Pronto para começar?</h2>
@@ -539,6 +568,10 @@
        RODAPÉ
        ========================================================= -->
   <footer class="footer">
+    <span class="grain" aria-hidden="true"></span>
+    <div class="footer-wordmark-wrap" aria-hidden="true">
+      <span class="footer-wordmark reveal">Antonelli</span>
+    </div>
     <div class="container footer-grid">
       <div class="footer-col footer-brand">
         <a class="brand brand-footer" href="#hero">

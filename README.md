@@ -11,13 +11,13 @@
 
 ```
 antonelli/
-├── index.html          ← Página principal (HTML, 12 seções, JSON-LD LocalBusiness)
+├── index.html          ← Página principal (HTML, 13 seções, JSON-LD LocalBusiness)
 ├── img/
 │   └── logo-instagram.jpg ← Logo oficial (header/footer)
 ├── css/
 │   └── estilo.css      ← Estilos (paleta turquesa/laranja, tokens em :root)
 ├── js/
-│   └── main.js         ← Menu mobile acessível, revelação em rolagem, sombra do header
+│   └── main.js         ← Menu mobile acessível, revelação em rolagem, sombra do header, contadores, capítulo pinado das Modalidades, parallax
 ├── _dev/               ← NÃO PUBLICAR — ferramentas locais
 │   ├── _servidor.js    ← Servidor estático (porta 4599)
 │   ├── _shots.js       ← Screenshots por blocos (largura, prefixo, escala)
@@ -55,25 +55,33 @@ Auditoria `_dev/_check.js` em **360, 390, 430 e 1440px** — resultado: **sem fa
 Screenshots de evidência: `_dev/evidencias/shot-mobile-*.png` (390px) e `_dev/evidencias/shot-desktop-*.png` (1440px).
 Para rever localmente: `node _dev/_servidor.js` → http://localhost:4599
 
+### Atualização 17/12/2026 — capítulo editorial
+
+- **Implementado:** faixa manifesto (bio oficial), headline em Montserrat 800, grão sutil, contadores animados (nota 5,0 / 6 alunos / 50 min), revelação em cascata dos 3 passos da primeira aula, parallax leve em "O espaço", wordmark gigante no rodapé e **Modalidades com pin + scroll horizontal no desktop** (≥900px, sem `prefers-reduced-motion`).
+- **Fallback:** em mobile, sem JS ou com movimento reduzido, as Modalidades continuam em grid vertical; nenhum texto, link, CTA ou dado legal foi removido.
+- **Verificado em Chromium (Playwright):** 360×640, 390×844, 820×800 e 1440×900 — zero scroll horizontal, CTA acima da dobra em 360×640 (base em 513px), pin com progresso/contagem corretos, resize 1440→820 limpa o pin e volta ao grid, `prefers-reduced-motion` desativa animações e pin.
+- **Lighthouse:** acessibilidade 100, boas práticas 100, SEO 100; sem erros de console.
+
 ---
 
 ## 🛠 Como Editar
 
 ### 1. HTML (`index.html`)
 - Alterar conteúdo textual (substituir placeholders por dados reais da Antonelli).
-- **NUNCA** remova a estrutura das 11 seções (hero, social-proof, about, modalities, first-class, differentials, schedules, testimonials, location, faq, cta-final, footer) sem validar com o planner.
+- **NUNCA** remova a estrutura das seções (hero, manifesto, social-proof, about, modalities, first-class, differentials, estrutura, schedules, testimonials, location, faq, cta-final, footer) sem validar com o planner.
 - Manter os tokens CSS (`var(--turquesa-deep)`, `var(--laranja)`, etc. — aliases `--petroleo`/`--terracota` seguem funcionando) — não substituir por valores hexadecimais diretos.
 
 ### 2. CSS (`css/estilo.css`)
 - Todas as cores devem usar os tokens definidos em `:root` no próprio arquivo.
 - Para adicionar nova cor: declarar em `:root` e usar a classe/selector adequada.
-- **Breakpoints**: mobile-first. Alterações de layout ocorrem em `768px` e `1024px`.
+- **Breakpoints**: mobile-first. Alterações de layout ocorrem em `700px`, `768px`, `900px` e `1024px`.
 - **Mobile checklist** (DESIGN.MD §11): sempre testar em 360×640, 390×844 e 430×932.
 
 ### 3. JavaScript (`js/main.js`)
 - Não modificar a lógica de mobile menu nem o Intersection Observer sem necessidade.
 - Novos observadores podem ser adicionados, mas devem respeitar o `rootMargin` e `threshold` padrões.
 - Manter `DOMContentLoaded` como ponto de entrada.
+- O pin horizontal das Modalidades (`[data-chapters]`) só ativa em `(min-width: 900px)` e sem `prefers-reduced-motion`; resize e mudança de media query recalculam ou desativam. Contadores usam o valor final do HTML como fallback.
 
 ### 4. DESIGN.md (`DESIGN.md`)
 - Este documento é a "fonte da verdade visual". Qualquer mudança de paleta, tipografia ou layout deve ser documentada aqui.
